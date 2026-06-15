@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - InternPortal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animated-fade">
+    <div class="col-md-8 col-lg-6 col-xl-5">
+        <div class="glass-panel p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="bi bi-box-arrow-in-right text-primary fs-3"></i>
+                </div>
+                <h2 class="fw-bold">Welcome Back</h2>
+                <p class="text-muted">Sign in to access your portal account</p>
+            </div>
+            
+            <form action="{{ url_for('login') }}" method="POST">
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-medium">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                        <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" placeholder="enter your email" required>
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-medium">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary-gradient w-100 py-3 rounded-3 mb-3">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+                </button>
+                
+                <!-- Redirect Link -->
+                <div class="text-center mt-3">
+                    <span class="text-muted">New student?</span>
+                    <a href="{{ url_for('register') }}" class="text-primary fw-semibold text-decoration-none ms-1">Create Account</a>
+                </div>
+            </form>
+            
+            <!-- Quick Login Info for Admins -->
+            <div class="mt-4 p-3 bg-light border rounded-3 text-center" style="font-size: 0.85rem;">
+                <div class="fw-bold text-secondary mb-1"><i class="bi bi-shield-check me-1"></i> Testing Admin Credentials</div>
+                <div>Email: <code class="user-select-all">admin@portal.com</code></div>
+                <div>Password: <code class="user-select-all">Admin123</code></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

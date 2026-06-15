@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - InternPortal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animated-fade">
+    <div class="col-md-8 col-lg-6 col-xl-5">
+        <div class="glass-panel p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="bi bi-person-plus text-primary fs-3"></i>
+                </div>
+                <h2 class="fw-bold">Create Account</h2>
+                <p class="text-muted">Register as a student to apply for internships</p>
+            </div>
+            
+            <form action="{{ url_for('register') }}" method="POST" class="needs-validation" novalidate>
+                <!-- Full Name -->
+                <div class="mb-3">
+                    <label for="full_name" class="form-label fw-medium">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="full_name" name="full_name" placeholder="John Doe" required>
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-medium">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                        <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-medium">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <div class="form-text text-muted">Password must be at least 6 characters.</div>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="mb-4">
+                    <label for="confirm_password" class="form-label fw-medium">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-lock-fill"></i></span>
+                        <input type="password" class="form-control border-start-0 ps-0" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary-gradient w-100 py-3 rounded-3 mb-3">
+                    <i class="bi bi-person-plus-fill me-2"></i> Register Account
+                </button>
+                
+                <!-- Redirect Link -->
+                <div class="text-center mt-3">
+                    <span class="text-muted">Already have an account?</span>
+                    <a href="{{ url_for('login') }}" class="text-primary fw-semibold text-decoration-none ms-1">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Self-executing script for form validation visuals
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}

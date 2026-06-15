@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to InternPortal - Elevate Your Career{% endblock %}
+
+{% block content %}
+<div class="row align-items-center my-md-5 py-md-4 animated-fade">
+    <div class="col-lg-6 mb-5 mb-lg-0">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold mb-3">
+            🚀 Streamlining Internship Placements
+        </span>
+        <h1 class="hero-title mb-4">Connect, Apply, and Land Your Dream Internship.</h1>
+        <p class="lead text-muted mb-5" style="font-size: 1.15rem;">
+            A modern, secure, and professional gateway connecting ambitious students with career-defining internship opportunities. Track your status in real-time, manage listings easily, and keep candidates informed.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{{ url_for('register') }}" class="btn btn-primary-gradient btn-lg px-4 rounded-pill">
+                <i class="bi bi-rocket-takeoff me-2"></i> Get Started as Student
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-custom btn-lg px-4 rounded-pill">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <!-- Visual Presentation -->
+        <div class="glass-panel p-4 p-md-5 d-flex flex-column gap-4 text-center">
+            <div class="d-flex justify-content-center mb-2">
+                <div class="bg-primary bg-opacity-10 p-4 rounded-circle" style="width: 90px; height: 90px;">
+                    <i class="bi bi-briefcase text-primary fs-1"></i>
+                </div>
+            </div>
+            <h3 class="fw-bold">Explore Internship Roles</h3>
+            <p class="text-muted small px-lg-4">
+                Access a curated catalog of engineering, data science, design, and management domains. Upload a PDF resume and track updates instantaneously.
+            </p>
+            
+            <hr class="my-2 border-dashed">
+            
+            <div class="row text-center mt-2">
+                <div class="col-4 border-end">
+                    <h4 class="fw-bold text-primary mb-0">100%</h4>
+                    <span class="text-muted font-monospace" style="font-size: 0.75rem;">SECURE</span>
+                </div>
+                <div class="col-4 border-end">
+                    <h4 class="fw-bold text-success mb-0">PDF</h4>
+                    <span class="text-muted font-monospace" style="font-size: 0.75rem;">RESUMES</span>
+                </div>
+                <div class="col-4">
+                    <h4 class="fw-bold text-info mb-0">REAL</h4>
+                    <span class="text-muted font-monospace" style="font-size: 0.75rem;">TIME ALERTS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5 pt-5 animated-fade">
+    <div class="col-12 text-center mb-5">
+        <h2 class="fw-bold">A Portal Tailored For Every Role</h2>
+        <p class="text-muted">A fully-featured platform with separate interfaces for Students and Administrators.</p>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-panel h-100 p-4 p-md-5">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-indigo bg-opacity-10 p-3 rounded-4 me-3" style="background-color: rgba(99, 102, 241, 0.1);">
+                    <i class="bi bi-mortarboard-fill text-primary fs-3"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-0">For Students</h3>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mt-4 text-muted">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Quick account registration & instant login</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Interactive search and filters by job domains</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Upload PDF resume directly with safe validation</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i> Review real-time status details of your submissions</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-panel h-100 p-4 p-md-5">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-pink bg-opacity-10 p-3 rounded-4 me-3" style="background-color: rgba(236, 72, 153, 0.1);">
+                    <i class="bi bi-shield-lock-fill text-secondary fs-3"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-0">For Recruiters / Admins</h3>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mt-4 text-muted">
+                <li><i class="bi bi-check-circle-fill text-secondary me-2"></i> Dedicated secure access credentials for administration</li>
+                <li><i class="bi bi-check-circle-fill text-secondary me-2"></i> Create, edit, and delete job category domains & postings</li>
+                <li><i class="bi bi-check-circle-fill text-secondary me-2"></i> Automated email alerts when new candidates apply</li>
+                <li><i class="bi bi-check-circle-fill text-secondary me-2"></i> Manage application states (Applied, Accepted, Rejected, etc.)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - InternPortal{% endblock %}
+
+{% block content %}
+<div class="row animated-fade">
+    <div class="col-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h1 class="fw-bold mb-1">Student Dashboard</h1>
+                <p class="text-muted">Welcome back, {{ session.get('full_name') }}. Find and apply to your next career move.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs Navigation -->
+<ul class="nav nav-tabs border-bottom mb-4" id="dashboardTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-medium px-4" id="internships-tab" data-bs-toggle="tab" data-bs-target="#internships-pane" type="button" role="tab" aria-controls="internships-pane" aria-selected="true">
+            <i class="bi bi-briefcase me-2"></i>Available Internships
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-medium px-4" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications-pane" type="button" role="tab" aria-controls="applications-pane" aria-selected="false">
+            <i class="bi bi-file-earmark-check me-2"></i>My Applications
+            {% if applications %}
+                <span class="badge rounded-pill bg-primary ms-1">{{ applications|length }}</span>
+            {% endif %}
+        </button>
+    </li>
+</ul>
+
+<!-- Tabs Content -->
+<div class="tab-content" id="dashboardTabsContent">
+    
+    <!-- Tab 1: Available Internships -->
+    <div class="tab-pane fade show active" id="internships-pane" role="tabpanel" aria-labelledby="internships-tab" tabindex="0">
+        <div class="row">
+            <!-- Left Panel: Filters -->
+            <div class="col-lg-3 mb-4">
+                <div class="glass-panel p-3">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2 text-primary"></i>Filter Options</h5>
+                    
+                    <!-- Search Input -->
+                    <form action="{{ url_for('student_dashboard') }}" method="GET" class="mb-4">
+                        <label class="form-label small fw-semibold text-muted">Keyword Search</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="search" placeholder="Search title..." value="{{ search_query }}">
+                            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                        {% if selected_domain %}
+                            <input type="hidden" name="domain" value="{{ selected_domain }}">
+                        {% endif %}
+                    </form>
+                    
+                    <!-- Domain Filters -->
+                    <label class="form-label small fw-semibold text-muted mb-2">Filter by Domain</label>
+                    <div class="d-flex flex-column gap-1">
+                        <a href="{{ url_for('student_dashboard', search=search_query) }}" 
+                           class="filter-btn {% if not selected_domain %}active{% endif %}">
+                           All Domains
+                        </a>
+                        {% for domain in domains %}
+                            <a href="{{ url_for('student_dashboard', domain=domain.id, search=search_query) }}" 
+                               class="filter-btn {% if selected_domain|string == domain.id|string %}active{% endif %}">
+                               {{ domain.name }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Job Postings List -->
+            <div class="col-lg-9">
+                {% if internships %}
+                    <div class="d-flex flex-column gap-4">
+                        {% for job in internships %}
+                            <div class="glass-panel p-4 position-relative overflow-hidden">
+                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                    <div>
+                                        <span class="badge bg-indigo-subtle text-primary border p-2 mb-2" style="background-color: rgba(99, 102, 241, 0.08);">
+                                            <i class="bi bi-tags me-1"></i>{{ job.domain_name }}
+                                        </span>
+                                        <h3 class="h4 fw-bold mb-1 mt-1 text-slate-800">{{ job.title }}</h3>
+                                        <div class="d-flex align-items-center text-muted small mb-3">
+                                            <i class="bi bi-geo-alt me-1 text-danger"></i> {{ job.location }}
+                                            <span class="mx-2">•</span>
+                                            <i class="bi bi-clock me-1"></i> Posted on {{ job.created_at.split(' ')[0] }}
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        {% if job.app_status %}
+                                            {% if job.app_status == 'Applied' %}
+                                                <span class="status-badge status-applied"><i class="bi bi-clock-history me-1"></i> Applied</span>
+                                            {% elif job.app_status == 'Under Review' %}
+                                                <span class="status-badge status-review"><i class="bi bi-eye me-1"></i> Under Review</span>
+                                            {% elif job.app_status == 'Accepted' %}
+                                                <span class="status-badge status-accepted"><i class="bi bi-check-circle me-1"></i> Accepted</span>
+                                            {% elif job.app_status == 'Rejected' %}
+                                                <span class="status-badge status-rejected"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                                            {% endif %}
+                                        {% else %}
+                                            <a href="{{ url_for('student_apply', internship_id=job.id) }}" class="btn btn-primary-gradient px-4 rounded-pill">
+                                                Apply Now <i class="bi bi-arrow-right ms-1"></i>
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <h5 class="fw-semibold text-secondary" style="font-size: 0.95rem;">Description:</h5>
+                                    <p class="text-muted text-break" style="font-size: 0.92rem; white-space: pre-line;">{{ job.description }}</p>
+                                </div>
+                                
+                                <div class="mt-3 pt-3 border-top">
+                                    <h5 class="fw-semibold text-secondary" style="font-size: 0.95rem;">Requirements:</h5>
+                                    <p class="text-muted text-break" style="font-size: 0.92rem; white-space: pre-line;">{{ job.requirements }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="glass-panel text-center p-5">
+                        <div class="text-muted mb-3"><i class="bi bi-folder-x fs-1"></i></div>
+                        <h4 class="fw-bold">No Internships Found</h4>
+                        <p class="text-muted">Adjust your filter choices or search keywords to view other open positions.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tab 2: My Applications History -->
+    <div class="tab-pane fade" id="applications-pane" role="tabpanel" aria-labelledby="applications-tab" tabindex="0">
+        <div class="row">
+            <div class="col-12">
+                {% if applications %}
+                    <div class="glass-panel p-4 table-responsive">
+                        <h4 class="fw-bold mb-4"><i class="bi bi-list-stars me-2 text-primary"></i>Your Application History</h4>
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Internship Position</th>
+                                    <th>Domain</th>
+                                    <th>Applied On</th>
+                                    <th>Uploaded Resume</th>
+                                    <th class="text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in applications %}
+                                    <tr>
+                                        <td>
+                                            <span class="fw-bold text-dark">{{ app.title }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border p-2"><i class="bi bi-tags me-1 text-primary"></i>{{ app.domain_name }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted">{{ app.applied_at.split(' ')[0] }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="small font-monospace text-muted d-block text-truncate" style="max-width: 200px;" title="{{ app.resume_filename }}">
+                                                <i class="bi bi-filetype-pdf text-danger me-1 fs-6"></i>
+                                                {{ app.resume_filename.split('_', 4)[-1] }}
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            {% if app.status == 'Applied' %}
+                                                <span class="status-badge status-applied"><i class="bi bi-clock-history me-1"></i> Applied</span>
+                                            {% elif app.status == 'Under Review' %}
+                                                <span class="status-badge status-review"><i class="bi bi-eye me-1"></i> Under Review</span>
+                                            {% elif app.status == 'Accepted' %}
+                                                <span class="status-badge status-accepted"><i class="bi bi-check-circle me-1"></i> Accepted</span>
+                                            {% elif app.status == 'Rejected' %}
+                                                <span class="status-badge status-rejected"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="glass-panel text-center p-5">
+                        <div class="text-muted mb-3"><i class="bi bi-send-x fs-1"></i></div>
+                        <h4 class="fw-bold">No Submitted Applications</h4>
+                        <p class="text-muted mb-4">You have not submitted applications for any internship postings yet.</p>
+                        <button class="btn btn-primary-gradient px-4 rounded-pill" onclick="document.getElementById('internships-tab').click();">
+                            Browse Open Listings
+                        </button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

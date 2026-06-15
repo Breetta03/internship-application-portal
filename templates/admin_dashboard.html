@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - InternPortal{% endblock %}
+
+{% block content %}
+<div class="row animated-fade mb-4">
+    <div class="col-12">
+        <h1 class="fw-bold mb-1">Administrative Dashboard</h1>
+        <p class="text-muted">Monitor candidate applications, resume submissions, and update interview pipelines.</p>
+    </div>
+</div>
+
+<!-- Metrics Counters Row -->
+<div class="row animated-fade mb-5 g-4">
+    <!-- Student Count Card -->
+    <div class="col-md-4">
+        <div class="stat-card stat-card-1 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="text-white-50 small text-uppercase fw-semibold font-monospace">Registered Students</span>
+                <h2 class="display-5 fw-bold text-white mb-0 mt-1">{{ student_count }}</h2>
+            </div>
+            <i class="bi bi-people-fill fs-1 text-white-50"></i>
+        </div>
+    </div>
+    
+    <!-- Internship Count Card -->
+    <div class="col-md-4">
+        <div class="stat-card stat-card-2 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="text-white-50 small text-uppercase fw-semibold font-monospace">Total Internships</span>
+                <h2 class="display-5 fw-bold text-white mb-0 mt-1">{{ internship_count }}</h2>
+            </div>
+            <i class="bi bi-briefcase-fill fs-1 text-white-50"></i>
+        </div>
+    </div>
+    
+    <!-- Application Count Card -->
+    <div class="col-md-4">
+        <div class="stat-card stat-card-3 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="text-white-50 small text-uppercase fw-semibold font-monospace">Applications Received</span>
+                <h2 class="display-5 fw-bold text-white mb-0 mt-1">{{ application_count }}</h2>
+            </div>
+            <i class="bi bi-file-earmark-person fs-1 text-white-50"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Applicants Tracking Table -->
+<div class="row animated-fade">
+    <div class="col-12">
+        {% if applicants %}
+            <div class="glass-panel p-4 table-responsive">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Application Pipelines</h4>
+                    <span class="badge bg-light text-dark border px-3 py-2 fw-medium">
+                        Showing {{ applicants|length }} applicants
+                    </span>
+                </div>
+                
+                <table class="table table-custom mb-0">
+                    <thead>
+                        <tr>
+                            <th>Candidate Details</th>
+                            <th>Role & Domain</th>
+                            <th>Submitted On</th>
+                            <th>Resume PDF</th>
+                            <th>Pipeline Stage</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for applicant in applicants %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ applicant.student_name }}</div>
+                                    <span class="small text-muted font-monospace"><i class="bi bi-envelope me-1"></i>{{ applicant.student_email }}</span>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-slate-700">{{ applicant.internship_title }}</div>
+                                    <span class="small badge bg-light border text-dark mt-1">
+                                        <i class="bi bi-tags me-1 text-primary"></i>{{ applicant.domain_name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="text-muted small">{{ applicant.applied_at.split(' ')[0] }}</span>
+                                </td>
+                                <td>
+                                    <!-- Download link -->
+                                    <a href="{{ url_for('download_resume', filename=applicant.resume_filename) }}" 
+                                       class="btn btn-outline-danger btn-sm rounded-pill py-1 px-3 d-inline-flex align-items-center"
+                                       title="Download Resume PDF">
+                                        <i class="bi bi-file-earmark-pdf-fill me-1"></i> Download
+                                    </a>
+                                </td>
+                                <td>
+                                    <!-- Dynamic Badge Visual -->
+                                    {% if applicant.status == 'Applied' %}
+                                        <span class="status-badge status-applied"><i class="bi bi-clock-history me-1"></i> Applied</span>
+                                    {% elif applicant.status == 'Under Review' %}
+                                        <span class="status-badge status-review"><i class="bi bi-eye me-1"></i> Review</span>
+                                    {% elif applicant.status == 'Accepted' %}
+                                        <span class="status-badge status-accepted"><i class="bi bi-check-circle me-1"></i> Accepted</span>
+                                    {% elif applicant.status == 'Rejected' %}
+                                        <span class="status-badge status-rejected"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <!-- Change Status Inline Form -->
+                                    <form action="{{ url_for('admin_dashboard') }}" method="POST" class="d-flex align-items-center gap-1 justify-content-center">
+                                        <input type="hidden" name="application_id" value="{{ applicant.app_id }}">
+                                        <select class="form-select form-select-sm" name="status" style="width: auto; min-width: 120px;">
+                                            <option value="Applied" {% if applicant.status == 'Applied' %}selected{% endif %}>Applied</option>
+                                            <option value="Under Review" {% if applicant.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                                            <option value="Accepted" {% if applicant.status == 'Accepted' %}selected{% endif %}>Accepted</option>
+                                            <option value="Rejected" {% if applicant.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary btn-sm rounded-3 py-1 px-2" title="Save Status Change">
+                                            <i class="bi bi-floppy-fill"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="glass-panel text-center p-5">
+                <div class="text-muted mb-3"><i class="bi bi-people-mute fs-1"></i></div>
+                <h4 class="fw-bold">No Applications Yet</h4>
+                <p class="text-muted">Students have not applied for any of your internships yet. Once they submit their PDF resumes, they will show up here.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

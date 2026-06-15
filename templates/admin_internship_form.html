@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if internship %}Edit {{ internship.title }}{% else %}Create Internship Posting{% endif %} - Admin Portal
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animated-fade">
+    <div class="col-lg-8">
+        <!-- Back Link -->
+        <div class="mb-4">
+            <a href="{{ url_for('admin_internships') }}" class="text-decoration-none text-muted fw-medium hover-text-primary">
+                <i class="bi bi-arrow-left me-1"></i> Back to Listings
+            </a>
+        </div>
+        
+        <!-- Form Panel -->
+        <div class="glass-panel p-4 p-md-5">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 me-3">
+                    <i class="bi bi-file-earmark-plus text-primary fs-3"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">
+                        {% if internship %}Edit Internship Details{% else %}Create Internship Posting{% endif %}
+                    </h2>
+                    <p class="text-muted small mb-0">Provide detailed information about the role and required qualifications.</p>
+                </div>
+            </div>
+            
+            <!-- Form -->
+            <form action="{% if internship %}{{ url_for('edit_internship', internship_id=internship.id) }}{% else %}{{ url_for('create_internship') }}{% endif %}" 
+                  method="POST" class="needs-validation" novalidate>
+                  
+                <!-- Job Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-bold">Internship Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" name="title" 
+                           placeholder="e.g. Software Engineer Intern, Data Analyst Intern" 
+                           value="{% if internship %}{{ internship.title }}{% endif %}" required>
+                    <div class="invalid-feedback">Please enter an internship title.</div>
+                </div>
+                
+                <div class="row">
+                    <!-- Domain Category -->
+                    <div class="col-md-6 mb-3">
+                        <label for="domain_id" class="form-label fw-bold">Domain Category <span class="text-danger">*</span></label>
+                        <select class="form-select" id="domain_id" name="domain_id" required>
+                            <option value="" disabled {% if not internship %}selected{% endif %}>Select Domain...</option>
+                            {% for d in domains %}
+                                <option value="{{ d.id }}" 
+                                    {% if internship and internship.domain_id|string == d.id|string %}selected{% endif %}>
+                                    {{ d.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">Please select a domain category.</div>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="col-md-6 mb-3">
+                        <label for="location" class="form-label fw-bold">Location / Workspace <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="location" name="location" 
+                               placeholder="e.g. Remote, San Francisco (Hybrid)" 
+                               value="{% if internship %}{{ internship.location }}{% endif %}" required>
+                        <div class="invalid-feedback">Please specify the location.</div>
+                    </div>
+                </div>
+                
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label fw-bold">Role Description <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="description" name="description" rows="5" 
+                              placeholder="Describe the duties, projects, and learning outcomes of the internship..." required>{% if internship %}{{ internship.description }}{% endif %}</textarea>
+                    <div class="invalid-feedback">Please enter a role description.</div>
+                </div>
+                
+                <!-- Requirements -->
+                <div class="mb-4">
+                    <label for="requirements" class="form-label fw-bold">Qualifications & Requirements <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="requirements" name="requirements" rows="4" 
+                              placeholder="List key skills, required academic backgrounds, tools (e.g. Python, SQL, Git)..." required>{% if internship %}{{ internship.requirements }}{% endif %}</textarea>
+                    <div class="invalid-feedback">Please enter the requirements.</div>
+                </div>
+                
+                <!-- Form Buttons -->
+                <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                    <a href="{{ url_for('admin_internships') }}" class="btn btn-outline-secondary px-4 rounded-pill">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary-gradient px-4 rounded-pill">
+                        <i class="bi bi-check-circle-fill me-2"></i> 
+                        {% if internship %}Update Listing{% else %}Publish Listing{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Form verification feedback scripts
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}
